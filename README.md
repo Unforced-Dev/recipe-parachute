@@ -50,9 +50,30 @@ npm run build      # → dist/  (static; deploy to any static host)
 npm run preview    # serve the build locally
 ```
 
-`vite.config.ts` uses `base: "./"` so the build also works from a subpath
-(e.g. a GitHub Pages project page). The OAuth redirect URI is the app's own
-base URL, so register/host it at a stable address.
+The production `base` defaults to `/recipe-parachute/` (the GitHub Pages
+project subpath); override it with `VITE_BASE` for a different path or a root
+domain (`VITE_BASE=/ npm run build`). The OAuth redirect URI is the app's own
+base URL, so host it at a stable address.
+
+## Deploy to GitHub Pages
+
+Pages is served from the committed **`docs/`** folder on this branch.
+
+```sh
+npm run build:pages   # builds into docs/ with base=/recipe-parachute/ + .nojekyll
+git add docs && git commit -m "Update Pages build" && git push
+```
+
+One-time setup in the repo: **Settings → Pages → Build and deployment →
+Source: _Deploy from a branch_ → Branch: `claude/parachute-recipe-book-surface-nmgmem`
+/ `docs` → Save.** The site publishes at
+<https://unforced-dev.github.io/recipe-parachute/>.
+
+> Why `docs/` and not a GitHub Actions workflow? Publishing via Actions needs a
+> committed `.github/workflows/*` file, which the automation that created this
+> repo isn't permitted to push. Committing the built `docs/` folder avoids that
+> and works with a plain branch deploy. If you'd rather use Actions, add a Pages
+> workflow yourself and switch the Pages source to "GitHub Actions".
 
 ## Project layout
 
