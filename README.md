@@ -57,23 +57,23 @@ base URL, so host it at a stable address.
 
 ## Deploy to GitHub Pages
 
-Pages is served from the committed **`docs/`** folder on this branch.
-
-```sh
-npm run build:pages   # builds into docs/ with base=/recipe-parachute/ + .nojekyll
-git add docs && git commit -m "Update Pages build" && git push
-```
-
-One-time setup in the repo: **Settings → Pages → Build and deployment →
-Source: _Deploy from a branch_ → Branch: `claude/parachute-recipe-book-surface-nmgmem`
-/ `docs` → Save.** The site publishes at
+The built site lives on the **`gh-pages`** branch (root); `main` stays
+source-only. Repo setup: **Settings → Pages → Source: _Deploy from a branch_ →
+Branch: `gh-pages` / `/ (root)` → Save.** The site publishes at
 <https://unforced-dev.github.io/recipe-parachute/>.
 
-> Why `docs/` and not a GitHub Actions workflow? Publishing via Actions needs a
+To redeploy after changes:
+
+```sh
+npm run build                              # → dist/ (base /recipe-parachute/)
+git worktree add ../gh-pages gh-pages      # or: git checkout gh-pages
+cp -r dist/* ../gh-pages/ && touch ../gh-pages/.nojekyll
+cd ../gh-pages && git add -A && git commit -m "Update site" && git push
+```
+
+> A GitHub Actions workflow would be tidier, but publishing via Actions needs a
 > committed `.github/workflows/*` file, which the automation that created this
-> repo isn't permitted to push. Committing the built `docs/` folder avoids that
-> and works with a plain branch deploy. If you'd rather use Actions, add a Pages
-> workflow yourself and switch the Pages source to "GitHub Actions".
+> repo can't push. The `gh-pages` branch needs no workflow file.
 
 ## Project layout
 
